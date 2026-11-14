@@ -11,12 +11,12 @@ import MainHeading from "../blocks/MainHeading";
 
 const ResponsiveMasonry = dynamic(
   () => import("react-responsive-masonry").then((mod) => mod.ResponsiveMasonry),
-  { ssr: false }
+  { ssr: false },
 );
 
 const Masonry = dynamic(
   () => import("react-responsive-masonry").then((mod) => mod.default),
-  { ssr: false }
+  { ssr: false },
 );
 
 export default function Portfolio() {
@@ -27,38 +27,40 @@ export default function Portfolio() {
   return (
     <div>
       <Navigation />
-      <GeneralContainer>
-        {itemsText.map((item, index) => (
-          <div key={index} className="mb-12">
-            <p className="text-base/7 font-semibold text-[#FF6F61] mb-[0.8rem]">
-              {item.subtitle}
-            </p>
-            <MainHeading>{item.title}</MainHeading>
-            <p className="mt-6 text-xl/8 text-gray-700"> {item.text}</p>
-            <div
-              className="mt-6 text-base/7 text-gray-600"
-              dangerouslySetInnerHTML={{
-                __html: preprocessRichText(item.content),
-              }}
-            />
-          </div>
-        ))}
-
-        <ResponsiveMasonry
-          columnsCountBreakPoints={{ 350: 1, 750: 2, 1024: 3 }}
-        >
-          <Masonry gutter="16px">
-            {items.map((item, index) => (
-              <img
-                key={index}
-                src={fileUrl(item, item.img)}
-                alt={`Tattoo ${index + 1}`}
-                className="w-full rounded-lg shadow-md"
+      <main id="vsebina">
+        <GeneralContainer>
+          {itemsText.map((item, index) => (
+            <div key={index} className="mb-12">
+              <p className="text-base/7 font-semibold text-brand mb-[0.8rem]">
+                {item.subtitle}
+              </p>
+              <MainHeading>{item.title}</MainHeading>
+              <p className="mt-6 text-xl/8 text-gray-700"> {item.text}</p>
+              <div
+                className="mt-6 text-base/7 text-gray-600"
+                dangerouslySetInnerHTML={{
+                  __html: preprocessRichText(item.content),
+                }}
               />
-            ))}
-          </Masonry>
-        </ResponsiveMasonry>
-      </GeneralContainer>
+            </div>
+          ))}
+
+          <ResponsiveMasonry
+            columnsCountBreakPoints={{ 350: 1, 750: 2, 1024: 3 }}
+          >
+            <Masonry gutter="16px">
+              {items.map((item, index) => (
+                <img
+                  key={index}
+                  src={fileUrl(item, item.img)}
+                  alt={`Tattoo ${index + 1}`}
+                  className="w-full rounded-lg shadow-md"
+                />
+              ))}
+            </Masonry>
+          </ResponsiveMasonry>
+        </GeneralContainer>
+      </main>
 
       <Footer />
     </div>

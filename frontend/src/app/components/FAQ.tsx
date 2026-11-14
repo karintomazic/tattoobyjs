@@ -17,7 +17,7 @@ export default function FAQ() {
     <div id="pogosta-vprasanja">
       <GeneralContainer>
         <div className="mx-auto max-w-4xl lg:max-w-none">
-          <p className="text-base/7 font-semibold text-[#FF6F61] mb-[0.8rem]">
+          <p className="text-base/7 font-semibold text-brand mb-[0.8rem]">
             kaj moramo vedeti pred tetoviranjem?
           </p>
           <MainHeading>Pogosta vprašanja</MainHeading>
@@ -30,7 +30,7 @@ export default function FAQ() {
                     className="flex w-full items-start justify-between text-left text-gray-900 cursor-pointer"
                     onClick={() => toggleFAQ(index)}
                     aria-expanded={activeIndex === index}
-                    aria-controls={`faq-${index}`}
+                    aria-controls={`faq-answer-${faq.id}`}
                   >
                     <span className="text-base/7 font-semibold cursor-pointer">
                       {faq.question}
@@ -56,7 +56,8 @@ export default function FAQ() {
                   </button>
                 </dt>
                 <dd
-                  id={`faq-${index}`}
+                  id={`faq-answer-${faq.id}`}
+                  inert={activeIndex !== index}
                   className={`mt-2 pr-12 overflow-hidden transition-all duration-300 ${
                     activeIndex === index
                       ? "max-h-96 opacity-100"

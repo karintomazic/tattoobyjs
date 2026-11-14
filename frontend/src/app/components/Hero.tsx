@@ -20,7 +20,7 @@ export default function Hero() {
           {/* Background image */}
           <img
             src={fileUrl(item, item.hero_image, "2048x0")}
-            alt="Hero Image"
+            alt=""
             className="absolute inset-0 -z-20 size-full object-cover sm:rounded-3xl"
           />
           {/* Gray overlay */}
@@ -31,31 +31,23 @@ export default function Hero() {
             <div className="mx-auto max-w-2xl py-20 sm:py-12 lg:py-12">
               <div className="text-center">
                 <div className="mb-10 flex justify-center">
-                  <div className="relative rounded-full px-3 py-1 text-sm md:text-base text-white ring-1 ring-white hover:ring-white">
-                    Kontaktiraj me ali si zagotovi svoj termin{" "}
-                    <a
-                      href="#kontakt"
-                      className="whitespace-nowrap font-semibold text-[#FF6F61]"
-                    >
-                      <span aria-hidden="true" className="absolute inset-0" />
-                    </a>
-                  </div>
+                  <a
+                    href="#kontakt"
+                    className="rounded-full px-3 py-1 text-sm md:text-base text-white ring-1 ring-white hover:bg-white/10 transition-colors"
+                  >
+                    Kontaktiraj me ali si zagotovi svoj termin
+                  </a>
                 </div>
-                <h1
-                  className={`text-balance text-4xl sm:text-5xl lg:text-7xl font-semibold text-white md:tracking-[.02rem] md:leading-[6rem] ${merriweather.className}`}
-                >
-                  {item.heading1}
-                  {/* {ebGaramond.className} */}
-                </h1>
                 <h1
                   className={`mb-10 text-balance text-4xl sm:text-5xl lg:text-7xl font-semibold text-white md:tracking-[.02rem] md:leading-[6rem] ${merriweather.className}`}
                 >
-                  {item.heading2}
+                  <span className="block">{item.heading1}</span>
+                  <span className="block">{item.heading2}</span>
                 </h1>
                 <div className="my-10 flex items-center justify-center gap-x-6">
                   <a
                     href="/portfolio"
-                    className="rounded-md py-3 px-8 bg-[#FF6F61] text-md font-semibold text-white shadow-sm hover:bg-[#FF6F61] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#FF6F61]"
+                    className="rounded-md py-3 px-8 bg-brand text-md font-semibold text-white shadow-sm hover:bg-brand focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     Portfolio
                   </a>

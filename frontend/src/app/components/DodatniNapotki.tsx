@@ -20,7 +20,7 @@ export default function DodatniNapotki() {
               <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
                 <div className="lg:pr-4">
                   <div className="lg:max-w-lg">
-                    <p className="text-base/7 font-semibold text-[#FF6F61] mb-[0.8rem]">
+                    <p className="text-base/7 font-semibold text-brand mb-[0.8rem]">
                       {item.subtitle}
                     </p>
                     <MainHeading>{item.title}</MainHeading>
@@ -32,7 +32,7 @@ export default function DodatniNapotki() {
                 <img
                   className="w-full max-h-[80vh] lg:max-h-none max-w-none rounded-xl bg-gray-900 shadow-lg ring-1 ring-gray-400/10 h-full object-cover"
                   src={fileUrl(item, item.img)}
-                  alt="Hero Image"
+                  alt=""
                 ></img>
               </div>
               <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">

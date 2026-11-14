@@ -20,13 +20,13 @@ export default function Nasveti() {
                 <img
                   className="absolute inset-0 size-full object-cover brightness-125 saturate-0"
                   src={fileUrl(item, item.img)}
-                  alt="Hero Image"
+                  alt=""
                 ></img>
               </div>
             </div>
             <div className="order-1 lg:order-2 ">
               <div className="text-base/7 text-gray-700 lg:max-w-lg">
-                <p className="text-base/7 font-semibold text-[#FF6F61] mb-[0.8rem]">
+                <p className="text-base/7 font-semibold text-brand mb-[0.8rem]">
                   {item.subtitle}
                 </p>
                 <MainHeading>{item.title}</MainHeading>

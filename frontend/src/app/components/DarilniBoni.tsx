@@ -62,7 +62,7 @@ export default function DarilniBoni() {
             </div>
             <div className="relative mt-16 h-80 lg:mt-8">
               <img
-                alt="App screenshot"
+                alt=""
                 src={fileUrl(item, item.img)}
                 width={1824}
                 height={1080}

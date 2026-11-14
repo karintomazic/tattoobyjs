@@ -12,6 +12,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Brand colour. Use it as Tailwind classes: text-brand, bg-brand, border-brand… */
+@theme {
+  --color-brand: #ff6f61;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

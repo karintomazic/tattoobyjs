@@ -14,7 +14,7 @@ export default function AboutMe() {
         {items.map((item) => (
           <div key={item.id} className="mx-auto max-w-4xl lg:max-w-none">
             <div className="max-w-4xl">
-              <p className="text-base/7 font-semibold text-[#FF6F61]">
+              <p className="text-base/7 font-semibold text-brand">
                 {item.subtitle}
               </p>
               <MainHeading>{item.title}</MainHeading>

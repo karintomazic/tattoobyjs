@@ -1,6 +1,6 @@
 export const svgIcon = `
   <svg
-    class="mt-1 w-5 h-5 flex-none text-[#FF6F61]"
+    class="mt-1 w-5 h-5 flex-none text-brand"
     viewBox="0 0 20 20"
     fill="currentColor"
     aria-hidden="true"

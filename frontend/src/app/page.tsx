@@ -13,14 +13,16 @@ export default function Home() {
   return (
     <>
       <Navigation />
-      <Hero />
-      <AboutMe />
-      <Nasveti />
-      <DodatniNapotki />
-      <DarilniBoni />
-      <FAQ />
-      <Merch/>
-      <Kontakt />
+      <main id="vsebina">
+        <Hero />
+        <AboutMe />
+        <Nasveti />
+        <DodatniNapotki />
+        <DarilniBoni />
+        <FAQ />
+        <Merch />
+        <Kontakt />
+      </main>
       <Footer />
     </>
   );
