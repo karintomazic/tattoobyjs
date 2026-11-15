@@ -2,6 +2,7 @@
 
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import LoadError from "../components/LoadError";
 import usePocketBase from "@/hooks/usePocketBase";
 import { fileUrl } from "@/lib/pocketbase";
 import { preprocessRichText } from "@/lib/richTextUtils";
@@ -16,6 +17,7 @@ export default function Kreme() {
       <Navigation />
 
       <main id="vsebina">
+        <LoadError />
         <GeneralContainer className="overflow-hidden">
           <div className="max-w-4xl">
             <MainHeading>Kreme za nego</MainHeading>

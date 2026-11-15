@@ -17,21 +17,16 @@ export function getPocketBaseUrl(): string {
 
 export const pb = new PocketBase(getPocketBaseUrl());
 
-/** All records of one collection. Returns an empty list on error. */
+/** All records of one collection. Throws if the request fails. */
 export async function fetchCollection<Name extends CollectionName>(
   collectionName: Name,
   page = 1,
   perPage = 50,
 ): Promise<Collections[Name][]> {
-  try {
-    const records = await pb
-      .collection(collectionName)
-      .getList<Collections[Name]>(page, perPage, { requestKey: null });
-    return records.items;
-  } catch (err) {
-    console.error(`Error fetching ${collectionName}:`, err);
-    return [];
-  }
+  const records = await pb
+    .collection(collectionName)
+    .getList<Collections[Name]>(page, perPage, { requestKey: null });
+  return records.items;
 }
 
 /**

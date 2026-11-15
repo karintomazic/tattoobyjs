@@ -2,6 +2,7 @@
 
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import LoadError from "../components/LoadError";
 import usePocketBase from "@/hooks/usePocketBase";
 import { fileUrl } from "@/lib/pocketbase";
 import { preprocessRichText } from "@/lib/richTextUtils";
@@ -15,6 +16,7 @@ export default function Nega() {
     <>
       <Navigation />
       <main id="vsebina">
+        <LoadError />
         {items.map((item) => (
           <div key={item.id} className="divide-y divide-gray-100">
             <GeneralContainer>

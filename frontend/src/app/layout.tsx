@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { LoadErrorProvider } from "@/context/LoadErrorContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased pt-[160px] scroll-smooth`}
       >
-        {children}
+        <LoadErrorProvider>{children}</LoadErrorProvider>
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import LoadError from "../components/LoadError";
 import dynamic from "next/dynamic";
 import usePocketBase from "@/hooks/usePocketBase";
 import { fileUrl } from "@/lib/pocketbase";
@@ -28,6 +29,7 @@ export default function Portfolio() {
     <div>
       <Navigation />
       <main id="vsebina">
+        <LoadError />
         <GeneralContainer>
           {itemsText.map((item, index) => (
             <div key={index} className="mb-12">

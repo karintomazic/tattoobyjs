@@ -3,8 +3,17 @@ import { mswLoader } from 'msw-storybook-addon/csf3'
 // Tailwind and the site's global styles, so stories look like the real site
 import '../src/app/globals.css'
 import { pocketbaseHandlers } from '../src/mocks/pocketbase'
+import { LoadErrorProvider } from '../src/context/LoadErrorContext'
 
 const preview: Preview = {
+  // Like layout.tsx: every story can report and show a loading error
+  decorators: [
+    (Story) => (
+      <LoadErrorProvider>
+        <Story />
+      </LoadErrorProvider>
+    ),
+  ],
   // Starts MSW before each story, so its requests get fake answers
   loaders: [mswLoader()],
   parameters: {
