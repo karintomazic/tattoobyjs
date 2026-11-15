@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { http, HttpResponse } from "msw";
 import { expect } from "storybook/test";
-import { emptyHandlers, mockCollections, pocketbaseHandlers } from "@/mocks/pocketbase";
+import {
+  emptyHandlers,
+  mockCollections,
+  pocketbaseHandlers,
+} from "@/mocks/pocketbase";
 import Merch from "./Merch";
 
 const meta = {
@@ -52,7 +56,9 @@ export const SkipsRecordsWithoutImage: Story = {
   play: async ({ canvas }) => {
     // Wait for the images themselves: they come from a different
     // collection than the heading and can arrive later
-    const images = await canvas.findAllByRole("img", { name: "Merch image" });
+    const images = await canvas.findAllByRole("img", {
+      name: /^Merch, slika/,
+    });
     const sources = images.map((img) => img.getAttribute("src"));
 
     // The record with an image is shown…
@@ -63,6 +69,21 @@ export const SkipsRecordsWithoutImage: Story = {
     await expect(sources.some((src) => src?.includes("/merchimg2/"))).toBe(
       false,
     );
+  },
+};
+
+// Interaction test: the pause button stops and restarts autoplay
+export const PauseAndPlay: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const pause = await canvas.findByRole("button", {
+      name: "Ustavi predvajanje",
+    });
+    await userEvent.click(pause);
+    // The same button now offers to start it again
+    await expect(pause).toHaveAccessibleName("Predvajaj");
+
+    await userEvent.click(pause);
+    await expect(pause).toHaveAccessibleName("Ustavi predvajanje");
   },
 };
 

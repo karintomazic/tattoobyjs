@@ -28,12 +28,42 @@ export const MobileMenuOpenAndClose: Story = {
     viewport: { value: "mobile1" },
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Open main menu" }),
-    );
-    await expect(canvas.getByRole("dialog")).toBeInTheDocument();
+    const openButton = canvas.getByRole("button", { name: "Odpri meni" });
+    await expect(openButton).toHaveAttribute("aria-expanded", "false");
 
-    await userEvent.click(canvas.getByRole("button", { name: "Close menu" }));
-    await expect(canvas.queryByRole("dialog")).not.toBeInTheDocument();
+    await userEvent.click(openButton);
+    await expect(openButton).toHaveAttribute("aria-expanded", "true");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Zapri meni" }));
+    await expect(openButton).toHaveAttribute("aria-expanded", "false");
+    await expect(
+      canvas.queryByRole("button", { name: "Zapri meni" }),
+    ).not.toBeInTheDocument();
+  },
+};
+
+// Keyboard: Escape closes the menu and focus goes back to the menu button
+export const MobileMenuKeyboard: Story = {
+  globals: {
+    viewport: { value: "mobile1" },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const openButton = canvas.getByRole("button", { name: "Odpri meni" });
+    await userEvent.click(openButton);
+
+    await userEvent.keyboard("{Escape}");
+    await expect(openButton).toHaveAttribute("aria-expanded", "false");
+    // Focus is back on the button that opened the menu
+    await expect(openButton).toHaveFocus();
+  },
+};
+
+// The skip link is the first thing Tab reaches
+export const SkipLink: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(
+      canvas.getByRole("link", { name: "Preskoči na vsebino" }),
+    ).toHaveFocus();
   },
 };

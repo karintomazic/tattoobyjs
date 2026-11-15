@@ -1,6 +1,9 @@
 "use client";
 
+import { config } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+config.autoAddCss = false;
 import {
   faClock,
   faEnvelope,
@@ -14,7 +17,6 @@ interface ContactCardProps {
   title: string;
   icon?: ReactNode;
   children: ReactNode;
-  /** Optional: without a link, the card is not clickable */
   href?: string;
 }
 
@@ -25,26 +27,36 @@ export function ContactCard({
   href,
 }: ContactCardProps) {
   const CardContent = (
-    <div className="rounded-2xl bg-gray-100 p-10 transition-transform duration-200 hover:scale-101 hover:shadow-lg cursor-pointer h-full">
+    <div
+      className={`rounded-2xl bg-gray-100 p-10 h-full ${
+        href
+          ? "transition-transform duration-200 hover:scale-101 hover:shadow-lg cursor-pointer"
+          : ""
+      }`}
+    >
       <h3 className="flex items-center gap-4 text-2xl font-semibold text-gray-900">
-        {icon && <span className="text-xl text-[#FF6F61]">{icon}</span>}
+        {icon && <span className="text-xl text-brand">{icon}</span>}
         {title}
       </h3>
       <dl className="space-y-1 text-base text-gray-600 mt-8">{children}</dl>
     </div>
   );
 
-  return href ? (
+  if (!href) return CardContent;
+  const isExternal = href.startsWith("http");
+
+  return (
     <a
       href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="block h-full"
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-900"
     >
       {CardContent}
+      {isExternal && (
+        <span className="sr-only"> (odpre se v novem zavihku)</span>
+      )}
     </a>
-  ) : (
-    CardContent
   );
 }
 
@@ -69,7 +81,7 @@ export default function Kontakt() {
                       želite naročiti na termin
                     </p>
                     <p className="font-bold">Pisite nam na:</p>
-                    <span className="email text-[#FF6F61] font-semibold no-underline border-b pb-1 leading-8">
+                    <span className="email text-brand font-semibold no-underline border-b pb-1 leading-8">
                       tattoostudiobyjs@gmail.com
                     </span>
                   </dd>
@@ -87,7 +99,7 @@ export default function Kontakt() {
                       <span className="font-bold">Tattoo studio by JS,</span>{" "}
                       tetoviranje, Jernej Sirc s.p.
                     </p>
-                    <span className="font-semibold text-[#FF6F61] no-underline border-b pb-1 leading-8">
+                    <span className="font-semibold text-brand no-underline border-b pb-1 leading-8">
                       Ulica heroja Šaranoviča 27, 2000 Maribor
                     </span>
                   </dd>

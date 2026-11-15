@@ -10,6 +10,7 @@ export default function Footer() {
             className="text-center text-sm/6 text-gray-600 md:mt-0"
           >
             Soglasje staršev
+            <span className="sr-only"> (odpre se v novem zavihku)</span>
           </a>
           <a
             href="/splosni-pogoji-tetoviranja.pdf"
@@ -18,9 +19,15 @@ export default function Footer() {
             className="text-center text-sm/6 text-gray-600 md:mt-0"
           >
             Splošni pogoji tetoviranja
+            <span className="sr-only"> (odpre se v novem zavihku)</span>
           </a>
-          <a href="https://www.facebook.com/p/Tattoo-Studio-by-JS-61552365441517/" target="_blank" className="text-gray-600 hover:text-gray-800">
-            <span className="sr-only">Facebook</span>
+          <a
+            href="https://www.facebook.com/p/Tattoo-Studio-by-JS-61552365441517/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-600 hover:text-gray-800"
+          >
+            <span className="sr-only">Facebook (odpre se v novem zavihku)</span>
             <svg
               className="size-6"
               fill="currentColor"
@@ -34,8 +41,13 @@ export default function Footer() {
               />
             </svg>
           </a>
-          <a href="https://www.instagram.com/tattoosbyjs/" target="_blank" className="text-gray-600 hover:text-gray-800">
-            <span className="sr-only">Instagram</span>
+          <a
+            href="https://www.instagram.com/tattoosbyjs/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-600 hover:text-gray-800"
+          >
+            <span className="sr-only">Instagram (odpre se v novem zavihku)</span>
             <svg
               className="size-6"
               fill="currentColor"

@@ -18,8 +18,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-// Single cards. These use `render` because ContactCard is a different
-// component than the one in `meta`.
 export const CardWithLink: Story = {
   render: () => (
     <div className="max-w-sm p-8">
@@ -28,7 +26,10 @@ export const CardWithLink: Story = {
         icon={<FontAwesomeIcon icon={faEnvelope} />}
         href="mailto:tattoostudiobyjs@gmail.com"
       >
-        <p>tattoostudiobyjs@gmail.com</p>
+        <div>
+          <dt className="sr-only">Email</dt>
+          <dd>tattoostudiobyjs@gmail.com</dd>
+        </div>
       </ContactCard>
     </div>
   ),
@@ -37,8 +38,14 @@ export const CardWithLink: Story = {
 export const CardWithoutLink: Story = {
   render: () => (
     <div className="max-w-sm p-8">
-      <ContactCard title="Odpiralni čas" icon={<FontAwesomeIcon icon={faClock} />}>
-        <p>Po dogovoru</p>
+      <ContactCard
+        title="Odpiralni čas"
+        icon={<FontAwesomeIcon icon={faClock} />}
+      >
+        <div>
+          <dt className="sr-only">Odpiralni čas</dt>
+          <dd>Po dogovoru</dd>
+        </div>
       </ContactCard>
     </div>
   ),
@@ -48,7 +55,10 @@ export const CardWithoutIcon: Story = {
   render: () => (
     <div className="max-w-sm p-8">
       <ContactCard title="Odpiralni čas">
-        <p>Po dogovoru</p>
+        <div>
+          <dt className="sr-only">Odpiralni čas</dt>
+          <dd>Po dogovoru</dd>
+        </div>
       </ContactCard>
     </div>
   ),
