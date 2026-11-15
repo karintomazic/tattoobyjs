@@ -12,7 +12,8 @@ The studio edits all the content themselves in PocketBase.
 - **Next.js 15** (App Router) and **React 19**
 - **TypeScript** in strict mode
 - **Tailwind CSS v4**
-- **PocketBase** as the CMS and backend, self-hosted on Hetzner
+- **PocketBase** as the CMS and backend
+- **Coolify** on a Hetzner server: the Next.js app and PocketBase, both self-hosted
 - **Storybook 10** with **Vitest** (browser mode, Playwright) and **MSW** for tests
 
 ## Versions
@@ -65,8 +66,13 @@ The site needs a PocketBase backend. Copy the frontend variables from `.env.exam
 npm run dev         # http://localhost:3000
 ```
 
-To run PocketBase locally with Docker, copy `.env.example` to `.env` in the project root and run `docker compose up`. The admin panel is at http://localhost:8080/_/.
-The collections (types listed in `src/types/pocketbase.ts`) are not in this repo, so a fresh local PocketBase starts empty.
+To run PocketBase locally with Docker:
+
+1. Copy `.env.example` to `.env` in the project root and run `docker compose up`.
+2. Open the admin panel at http://localhost:8080/_/ and create a superuser (the link is in the Docker output).
+3. Go to **Settings → Import collections** and load `pocketbase/pb_schema.json`.
+
+The schema has the 12 content collections: public read, admin-only write, and no content. Add a few records in the admin panel to see the site filled in. The TypeScript types for these collections are in `frontend/src/types/pocketbase.ts`.
 
 ## Project structure
 

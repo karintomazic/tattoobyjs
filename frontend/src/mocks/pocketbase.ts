@@ -83,7 +83,7 @@ export const mockCollections: {
   FAQ: [1, 2, 3, 4].map((n) => ({
     ...base("FAQ", `faq${n}`),
     question: `Primer vprašanja številka ${n}?`,
-    answer: `<p>Odgovor na vprašanje številka ${n}.</p>`,
+    answer: `Odgovor na vprašanje številka ${n}.`,
   })),
   merch_content: [
     {

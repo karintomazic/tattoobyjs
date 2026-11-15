@@ -61,7 +61,7 @@ export interface DarilniBoniRecord extends BaseRecord {
 
 export interface FaqRecord extends BaseRecord {
   question: string;
-  answer: RichText;
+  answer: string;
 }
 
 export interface MerchContentRecord extends BaseRecord {

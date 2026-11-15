@@ -64,10 +64,7 @@ export default function FAQ() {
                       : "max-h-0 opacity-0"
                   }`}
                 >
-                  <div
-                    className="text-base/7 text-gray-600"
-                    dangerouslySetInnerHTML={{ __html: faq.answer }}
-                  />
+                  <p className="text-base/7 text-gray-600">{faq.answer}</p>
                 </dd>
               </div>
             ))}
