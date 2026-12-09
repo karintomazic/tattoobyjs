@@ -20,6 +20,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="sl">
+      <head>
+        {/* Start loading the heading font right away (it is used in the hero). */}
+        <link
+          rel="preload"
+          href="/fonts/merriweather-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin=""
+        />
+      </head>
       <body className="antialiased pt-[160px] scroll-smooth">{children}</body>
     </html>
   );

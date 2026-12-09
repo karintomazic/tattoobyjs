@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { optimizedImage } from "@/lib/images";
-import { merriweather } from "@/lib/fonts";
 import type { HeroRecord } from "@/types/pocketbase";
 
 interface HeroProps {
@@ -45,7 +44,7 @@ export default function Hero({ items }: HeroProps) {
                   </a>
                 </div>
                 <h1
-                  className={`mb-10 text-balance text-4xl sm:text-5xl lg:text-7xl font-semibold text-white md:tracking-[.02rem] md:leading-[6rem] ${merriweather.className}`}
+                  className="mb-10 text-balance text-4xl sm:text-5xl lg:text-7xl font-semibold text-white md:tracking-[.02rem] md:leading-[6rem] font-merriweather"
                 >
                   <span className="block">{item.heading1}</span>
                   <span className="block">{item.heading2}</span>
