@@ -1,13 +1,14 @@
-"use client";
-import usePocketBase from "@/hooks/usePocketBase";
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import { preprocessRichText } from "@/lib/richTextUtils";
+import type { AboutRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
 import MainHeading from "../blocks/MainHeading";
 
-export default function AboutMe() {
-  const items = usePocketBase("about");
+interface AboutMeProps {
+  items: AboutRecord[];
+}
 
+export default function AboutMe({ items }: AboutMeProps) {
   return (
     <div id="o-meni">
       <GeneralContainer>
@@ -43,14 +44,18 @@ export default function AboutMe() {
                   <div className="aspect-square lg:aspect-[7/9] overflow-hidden rounded-xl shadow-xl outline -outline-offset-1 outline-black/10">
                     <img
                       alt=""
-                      src={fileUrl(item, item.img3)}
+                      {...optimizedImage(item, item.img3, {
+                        sizes: "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw",
+                      })}
                       className="block size-full object-cover"
                     />
                   </div>
                   <div className="aspect-square lg:aspect-[7/9] overflow-hidden rounded-xl shadow-xl outline -outline-offset-1 outline-black/10 lg:-mt-40">
                     <img
                       alt=""
-                      src={fileUrl(item, item.img2)}
+                      {...optimizedImage(item, item.img2, {
+                        sizes: "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw",
+                      })}
                       className="block size-full object-cover"
                     />
                   </div>

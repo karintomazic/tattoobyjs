@@ -58,6 +58,22 @@ export const MobileMenuKeyboard: Story = {
   },
 };
 
+// The open menu is a modal dialog: focus moves into it, and the browser
+// keeps Tab and screen readers inside it until it's closed
+export const MobileMenuIsModal: Story = {
+  globals: {
+    viewport: { value: "mobile1" },
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Odpri meni" }));
+
+    const menu = canvasElement.querySelector("dialog");
+    // :modal is only true for a dialog opened with showModal()
+    await expect(menu?.matches(":modal")).toBe(true);
+    await expect(menu?.contains(document.activeElement)).toBe(true);
+  },
+};
+
 // The skip link is the first thing Tab reaches
 export const SkipLink: Story = {
   play: async ({ canvas, userEvent }) => {

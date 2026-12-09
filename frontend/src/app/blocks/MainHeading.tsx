@@ -1,10 +1,5 @@
 import type { ReactNode } from 'react';
-import { Merriweather } from 'next/font/google';
-
-const merriweather = Merriweather({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-});
+import { merriweather } from '@/lib/fonts';
 
 interface MainHeadingProps {
   children: ReactNode;

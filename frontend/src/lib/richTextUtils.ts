@@ -1,3 +1,7 @@
+// isomorphic-dompurify works on the server too (where pages are built),
+// not only in the browser
+import DOMPurify from "isomorphic-dompurify";
+
 export const svgIcon = `
   <svg
     class="mt-1 w-5 h-5 flex-none text-brand"
@@ -13,10 +17,21 @@ export const svgIcon = `
   </svg>
 `;
 
-/** Adds a check icon in front of every list item in PocketBase rich text. */
+/**
+ * Makes PocketBase rich text safe to put on the page, then adds a check
+ * icon in front of every list item.
+ *
+ * DOMPurify removes anything that could run code (<script>, onclick=...,
+ * javascript: links). Without it, anyone who got into the PocketBase admin
+ * could add a script that runs for every visitor.
+ */
 export function preprocessRichText(content: string | undefined): string {
   if (!content) return "";
-  return content
+
+  const safeContent = DOMPurify.sanitize(content);
+
+  // The icon is added after cleaning: it's our own trusted markup
+  return safeContent
     .replace(/<li>/g, `<li class="flex gap-x-3">${svgIcon}<span>`)
     .replace(/<\/li>/g, `</span></li>`);
 }

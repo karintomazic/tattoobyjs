@@ -1,6 +1,7 @@
 // Fake PocketBase data and MSW handlers for Storybook and tests.
-// Stories never call the live PocketBase: every request to
-// /api/collections/... or /api/files/... is answered from here.
+// Stories pass mockCollections to the components as props. MSW answers
+// the image requests with a placeholder, and any request to
+// /api/collections/... too, so stories never call the live PocketBase.
 // The text is placeholder content, not the studio's real content.
 import { http, HttpResponse } from "msw";
 import type {
@@ -133,11 +134,11 @@ export const mockCollections: {
   })),
 };
 
-/** The shape PocketBase's getList() answers with. */
+/** The shape PocketBase answers a list request with. */
 function listResponse(items: BaseRecord[]) {
   return {
     page: 1,
-    perPage: 50,
+    perPage: 500,
     totalItems: items.length,
     totalPages: 1,
     items,
@@ -167,17 +168,5 @@ export const pocketbaseHandlers = [
   }),
   http.get("*/api/files/:collectionId/:recordId/:fileName", () =>
     placeholderImage(),
-  ),
-];
-
-/** Handlers where every collection is empty, e.g. nothing entered yet. */
-export const emptyHandlers = [
-  http.get(recordsPath, () => HttpResponse.json(listResponse([]))),
-];
-
-/** Handlers where PocketBase is down: every request fails. */
-export const errorHandlers = [
-  http.get(recordsPath, () =>
-    HttpResponse.json({ message: "Server error" }, { status: 500 }),
   ),
 ];

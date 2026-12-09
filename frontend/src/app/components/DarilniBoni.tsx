@@ -1,13 +1,14 @@
-"use client";
-
-import usePocketBase from "@/hooks/usePocketBase";
-import { fileUrl } from "@/lib/pocketbase";
+import Link from "next/link";
+import { optimizedImage } from "@/lib/images";
 import { preprocessRichText } from "@/lib/richTextUtils";
+import type { DarilniBoniRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
 
-export default function DarilniBoni() {
-  const items = usePocketBase("darilni_boni");
+interface DarilniBoniProps {
+  items: DarilniBoniRecord[];
+}
 
+export default function DarilniBoni({ items }: DarilniBoniProps) {
   return (
     <div id="darilni-boni">
       <GeneralContainer>
@@ -52,18 +53,20 @@ export default function DarilniBoni() {
                 >
                   Kontaktiraj me
                 </a>
-                <a
+                <Link
                   href="/portfolio"
                   className="text-sm/6 font-semibold text-white"
                 >
                   Moj portfolio <span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </div>
             </div>
             <div className="relative mt-16 h-80 lg:mt-8">
               <img
                 alt=""
-                src={fileUrl(item, item.img)}
+                {...optimizedImage(item, item.img, {
+                  sizes: "(min-width: 1024px) 640px, 100vw",
+                })}
                 width={1824}
                 height={1080}
                 className="absolute left-0 top-0 h-[30rem] w-full lg:w-[40rem] object-cover max-w-none rounded-md bg-white/5 ring-1 ring-white/10"

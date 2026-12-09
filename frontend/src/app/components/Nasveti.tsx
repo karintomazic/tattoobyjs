@@ -1,12 +1,14 @@
-"use client";
-import usePocketBase from "@/hooks/usePocketBase";
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import { preprocessRichText } from "@/lib/richTextUtils";
+import type { NasvetiRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
 import MainHeading from "../blocks/MainHeading";
 
-export default function Nasveti() {
-  const items = usePocketBase("nasveti");
+interface NasvetiProps {
+  items: NasvetiRecord[];
+}
+
+export default function Nasveti({ items }: NasvetiProps) {
   return (
     <div id="nasveti">
       <GeneralContainer>
@@ -19,7 +21,9 @@ export default function Nasveti() {
               <div className="relative overflow-hidden rounded-3xl bg-gray-900 px-6 p-64 pb-[16rem] lg:pb-[35rem] shadow-lg ">
                 <img
                   className="absolute inset-0 size-full object-cover brightness-125 saturate-0"
-                  src={fileUrl(item, item.img)}
+                  {...optimizedImage(item, item.img, {
+                    sizes: "(min-width: 1024px) 50vw, 100vw",
+                  })}
                   alt=""
                 ></img>
               </div>

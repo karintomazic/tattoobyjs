@@ -1,31 +1,35 @@
-import Navigation from "./components/Navigation";
-import Hero from "./components/Hero";
-import DodatniNapotki from "./components/DodatniNapotki";
-import FAQ from "./components/FAQ";
-import Footer from "./components/Footer";
-import LoadError from "./components/LoadError";
-import Kontakt from "./components/Kontakt";
-import Nasveti from "./components/Nasveti";
-import AboutMe from "./components/AboutMe";
-import DarilniBoni from "./components/DarilniBoni";
-import Merch from "./components/Merch";
+import HomeView from "./HomeView";
+import { fetchCollection } from "@/lib/pocketbase";
 
-export default function Home() {
+// The page is built on the server and rebuilt at most every 60 seconds,
+// so changes made in PocketBase show up within a minute.
+export const revalidate = 60;
+
+/** Loads the homepage content from PocketBase. HomeView shows it. */
+export default async function Home() {
+  // All requests run at the same time instead of one after another
+  const [hero, about, nasveti, napotki, boni, faqs, merch, merchImages] =
+    await Promise.all([
+      fetchCollection("hero"),
+      fetchCollection("about"),
+      fetchCollection("nasveti"),
+      fetchCollection("dodatni_napotki"),
+      fetchCollection("darilni_boni"),
+      fetchCollection("FAQ"),
+      fetchCollection("merch_content"),
+      fetchCollection("merch_images"),
+    ]);
+
   return (
-    <>
-      <Navigation />
-      <main id="vsebina">
-        <LoadError />
-        <Hero />
-        <AboutMe />
-        <Nasveti />
-        <DodatniNapotki />
-        <DarilniBoni />
-        <FAQ />
-        <Merch />
-        <Kontakt />
-      </main>
-      <Footer />
-    </>
+    <HomeView
+      hero={hero}
+      about={about}
+      nasveti={nasveti}
+      napotki={napotki}
+      boni={boni}
+      faqs={faqs}
+      merch={merch}
+      merchImages={merchImages}
+    />
   );
 }

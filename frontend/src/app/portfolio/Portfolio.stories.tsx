@@ -1,23 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { withPageLayout } from "../../../.storybook/decorators";
 import { expect } from "storybook/test";
-import Portfolio from "./page";
+import { mockCollections } from "@/mocks/pocketbase";
+import PortfolioView from "./PortfolioView";
 
 const meta = {
   title: "Pages/Portfolio",
-  component: Portfolio,
+  component: PortfolioView,
+  args: {
+    images: mockCollections.portfolio,
+    itemsText: mockCollections.portfolio_text,
+  },
   decorators: [withPageLayout],
   parameters: {
     layout: "fullscreen",
   },
-} satisfies Meta<typeof Portfolio>;
+} satisfies Meta<typeof PortfolioView>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    // The masonry grid loads after the page, so wait for the images
     const images = await canvas.findAllByRole("img", { name: /^Tattoo \d+$/ });
     await expect(images).toHaveLength(6);
   },

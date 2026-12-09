@@ -1,44 +1,25 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import usePocketBase from "@/hooks/usePocketBase";
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import { preprocessRichText } from "@/lib/richTextUtils";
+import type { ImageRecord, MerchContentRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
 import MainHeading from "../blocks/MainHeading";
+import MerchSlider from "./MerchSlider";
 
-const settings = {
-  dots: true,
-  infinite: true,
-  speed: 500,
-  slidesToShow: 1,
-  slidesToScroll: 1,
-  autoplaySpeed: 2500,
-  pauseOnHover: true,
-  pauseOnFocus: true,
-};
+interface MerchProps {
+  items: MerchContentRecord[];
+  images: ImageRecord[];
+}
 
-export default function Merch() {
-  const items = usePocketBase("merch_content");
-  const items2 = usePocketBase("merch_images");
-  const [isPlaying, setIsPlaying] = useState(true);
-
-  // Start paused for people with "reduce motion" in their system
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIsPlaying(false);
-    }
-  }, []);
-
+export default function Merch({ items, images }: MerchProps) {
   // Skip entries without an uploaded image, so no broken images show
-  const sliderImages = items2
+  const sliderImages = images
     .filter((item) => item.img)
     .map((item, index, all) => ({
-      src: fileUrl(item, item.img),
+      id: item.id,
       alt: `Merch, slika ${index + 1} od ${all.length}`,
+      image: optimizedImage(item, item.img, {
+        sizes: "(min-width: 768px) 50vw, 100vw",
+      }),
     }));
 
   return (
@@ -65,29 +46,7 @@ export default function Merch() {
               </div>
             </div>
           ))}
-          <div className="relative min-w-0">
-            {sliderImages.length > 1 && (
-              <button
-                type="button"
-                onClick={() => setIsPlaying((playing) => !playing)}
-                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:right-4 focus:z-10 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gray-900 focus:shadow-lg"
-              >
-                {isPlaying ? "Ustavi predvajanje" : "Predvajaj"}
-              </button>
-            )}
-            <Slider {...settings} autoplay={isPlaying}>
-              {sliderImages.map((img, idx) => (
-                <div key={idx}>
-                  <img
-                    className="h-[800px] rounded-xl max-h-[80vh] object-cover "
-                    src={img.src}
-                    alt={img.alt}
-                    style={{ width: "100%" }}
-                  />
-                </div>
-              ))}
-            </Slider>
-          </div>
+          <MerchSlider images={sliderImages} />
         </div>
       </GeneralContainer>
     </div>

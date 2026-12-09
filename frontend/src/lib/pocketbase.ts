@@ -17,26 +17,30 @@ export function getPocketBaseUrl(): string {
 
 export const pb = new PocketBase(getPocketBaseUrl());
 
-/** All records of one collection. Throws if the request fails. */
+/**
+ * All records of one collection. getFullList keeps asking for the next
+ * page until it has everything, so no records are left out.
+ * Throws if the request fails.
+ */
 export async function fetchCollection<Name extends CollectionName>(
   collectionName: Name,
-  page = 1,
-  perPage = 50,
 ): Promise<Collections[Name][]> {
-  const records = await pb
+  return pb
     .collection(collectionName)
-    .getList<Collections[Name]>(page, perPage, { requestKey: null });
-  return records.items;
+    .getFullList<Collections[Name]>({ requestKey: null });
 }
 
 /**
  * URL of a file stored on a record. `thumb` asks PocketBase for a resized
- * copy, e.g. "1080x0" = 1080px wide, height to match.
+ * copy, e.g. "1080x0" = 1080px wide, height to match. PocketBase only
+ * makes the sizes listed in the field's settings; for any other size it
+ * returns the original. Without `thumb` you get the original.
  */
 export function fileUrl(
   record: BaseRecord,
   fileName: string,
-  thumb = "1080x0",
+  thumb?: string,
 ): string {
-  return `${getPocketBaseUrl()}/api/files/${record.collectionId}/${record.id}/${fileName}?thumb=${thumb}`;
+  const url = `${getPocketBaseUrl()}/api/files/${record.collectionId}/${record.id}/${fileName}`;
+  return thumb ? `${url}?thumb=${thumb}` : url;
 }
