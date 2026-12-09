@@ -24,9 +24,9 @@ const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {
-      // next/image would resize images on our server, but PocketBase
-      // already serves resized copies (the ?thumb= in fileUrl), so plain
-      // <img> with loading="lazy" is enough here
+      // Images do go through Next.js's optimizer, but via
+      // getImageProps() on a plain <img> (see src/lib/images.ts), so each
+      // image keeps its own CSS. This rule can't see that, so it's off.
       "@next/next/no-img-element": "off",
     },
   },

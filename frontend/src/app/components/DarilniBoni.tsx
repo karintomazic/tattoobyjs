@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import { preprocessRichText } from "@/lib/richTextUtils";
 import type { DarilniBoniRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
@@ -63,9 +63,10 @@ export default function DarilniBoni({ items }: DarilniBoniProps) {
             </div>
             <div className="relative mt-16 h-80 lg:mt-8">
               <img
-                loading="lazy"
                 alt=""
-                src={fileUrl(item, item.img)}
+                {...optimizedImage(item, item.img, {
+                  sizes: "(min-width: 1024px) 640px, 100vw",
+                })}
                 width={1824}
                 height={1080}
                 className="absolute left-0 top-0 h-[30rem] w-full lg:w-[40rem] object-cover max-w-none rounded-md bg-white/5 ring-1 ring-white/10"

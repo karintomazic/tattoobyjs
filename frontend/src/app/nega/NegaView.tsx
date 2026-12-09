@@ -1,6 +1,6 @@
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import type { NegaRecord } from "@/types/pocketbase";
 import { preprocessRichText } from "@/lib/richTextUtils";
 import GeneralContainer from "../blocks/GeneralContainer";
@@ -35,8 +35,9 @@ export default function NegaView({ items }: NegaViewProps) {
                 </div>
                 <figure className="mt-12">
                   <img
-                    loading="lazy"
-                    src={fileUrl(item, item.img1)}
+                    {...optimizedImage(item, item.img1, {
+                      sizes: "(min-width: 1280px) 1280px, 100vw",
+                    })}
                     alt=""
                     className="aspect-video rounded-xl bg-gray-100 object-cover max-h-[500px] w-full"
                   />
@@ -51,8 +52,9 @@ export default function NegaView({ items }: NegaViewProps) {
                 </div>
                 <figure>
                   <img
-                    loading="lazy"
-                    src={fileUrl(item, item.img2)}
+                    {...optimizedImage(item, item.img2, {
+                      sizes: "(min-width: 1280px) 1280px, 100vw",
+                    })}
                     alt=""
                     className="aspect-video rounded-xl bg-gray-100 object-cover max-h-[500px] w-full"
                   />

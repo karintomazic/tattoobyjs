@@ -1,4 +1,4 @@
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import { preprocessRichText } from "@/lib/richTextUtils";
 import type { ImageRecord, MerchContentRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
@@ -16,8 +16,10 @@ export default function Merch({ items, images }: MerchProps) {
     .filter((item) => item.img)
     .map((item, index, all) => ({
       id: item.id,
-      src: fileUrl(item, item.img),
       alt: `Merch, slika ${index + 1} od ${all.length}`,
+      image: optimizedImage(item, item.img, {
+        sizes: "(min-width: 768px) 50vw, 100vw",
+      }),
     }));
 
   return (

@@ -1,6 +1,6 @@
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import type { ImageRecord, PortfolioTextRecord } from "@/types/pocketbase";
 import { preprocessRichText } from "@/lib/richTextUtils";
 import GeneralContainer from "../blocks/GeneralContainer";
@@ -49,8 +49,9 @@ export default function PortfolioView({
             {items.map((item, index) => (
               <img
                 key={item.id}
-                loading="lazy"
-                src={fileUrl(item, item.img)}
+                {...optimizedImage(item, item.img, {
+                  sizes: "(min-width: 1024px) 33vw, (min-width: 750px) 50vw, 100vw",
+                })}
                 alt={`Tattoo ${index + 1}`}
                 className="mb-4 w-full break-inside-avoid rounded-lg shadow-md"
               />

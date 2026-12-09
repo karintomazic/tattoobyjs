@@ -1,4 +1,4 @@
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import { preprocessRichText } from "@/lib/richTextUtils";
 import type { NasvetiRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
@@ -20,9 +20,10 @@ export default function Nasveti({ items }: NasvetiProps) {
             <div className="lg:pr-4 order-2 lg:order-1  lg:sticky top-4">
               <div className="relative overflow-hidden rounded-3xl bg-gray-900 px-6 p-64 pb-[16rem] lg:pb-[35rem] shadow-lg ">
                 <img
-                  loading="lazy"
                   className="absolute inset-0 size-full object-cover brightness-125 saturate-0"
-                  src={fileUrl(item, item.img)}
+                  {...optimizedImage(item, item.img, {
+                    sizes: "(min-width: 1024px) 50vw, 100vw",
+                  })}
                   alt=""
                 ></img>
               </div>

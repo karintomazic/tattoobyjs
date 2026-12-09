@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import { merriweather } from "@/lib/fonts";
 import type { HeroRecord } from "@/types/pocketbase";
 
@@ -17,10 +17,16 @@ export default function Hero({ items }: HeroProps) {
         >
           {/* Background image */}
           <img
-            src={fileUrl(item, item.hero_image, "2048x0")}
+            // The first thing visitors see: priority loads it before
+            // anything else instead of lazily
+            {...optimizedImage(item, item.hero_image, {
+              sizes: "100vw",
+              priority: true,
+              // The hero's original (1920px, ~700 KB) is the best source:
+              // its PocketBase thumb (2048x0) is an enlarged, bigger copy
+              thumb: null,
+            })}
             alt=""
-            // The first thing visitors see: load it before anything else
-            fetchPriority="high"
             className="absolute inset-0 -z-20 size-full object-cover sm:rounded-3xl"
           />
           {/* Gray overlay */}

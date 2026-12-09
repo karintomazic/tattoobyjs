@@ -1,4 +1,4 @@
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import { preprocessRichText } from "@/lib/richTextUtils";
 import type { AboutRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
@@ -43,17 +43,19 @@ export default function AboutMe({ items }: AboutMeProps) {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mx-0 lg:gap-4 xl:gap-8">
                   <div className="aspect-square lg:aspect-[7/9] overflow-hidden rounded-xl shadow-xl outline -outline-offset-1 outline-black/10">
                     <img
-                      loading="lazy"
                       alt=""
-                      src={fileUrl(item, item.img3)}
+                      {...optimizedImage(item, item.img3, {
+                        sizes: "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw",
+                      })}
                       className="block size-full object-cover"
                     />
                   </div>
                   <div className="aspect-square lg:aspect-[7/9] overflow-hidden rounded-xl shadow-xl outline -outline-offset-1 outline-black/10 lg:-mt-40">
                     <img
-                      loading="lazy"
                       alt=""
-                      src={fileUrl(item, item.img2)}
+                      {...optimizedImage(item, item.img2, {
+                        sizes: "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw",
+                      })}
                       className="block size-full object-cover"
                     />
                   </div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import type { OptimizedImageProps } from "@/lib/images";
 
 const settings = {
   dots: true,
@@ -18,8 +19,9 @@ const settings = {
 
 export interface SliderImage {
   id: string;
-  src: string;
   alt: string;
+  /** src, srcSet, … from optimizedImage(), made in Merch.tsx */
+  image: OptimizedImageProps;
 }
 
 interface MerchSliderProps {
@@ -56,9 +58,8 @@ export default function MerchSlider({ images }: MerchSliderProps) {
         {images.map((img) => (
           <div key={img.id}>
             <img
-              loading="lazy"
+              {...img.image}
               className="h-[800px] rounded-xl max-h-[80vh] object-cover "
-              src={img.src}
               alt={img.alt}
               style={{ width: "100%" }}
             />

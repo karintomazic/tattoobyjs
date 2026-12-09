@@ -1,6 +1,6 @@
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
-import { fileUrl } from "@/lib/pocketbase";
+import { optimizedImage } from "@/lib/images";
 import type { KremeRecord } from "@/types/pocketbase";
 import { preprocessRichText } from "@/lib/richTextUtils";
 import GeneralContainer from "../blocks/GeneralContainer";
@@ -45,9 +45,10 @@ export default function KremeView({ items }: KremeViewProps) {
                 </div>
               </div>
               <img
-                loading="lazy"
                 alt={item.title}
-                src={fileUrl(item, item.img)}
+                {...optimizedImage(item, item.img, {
+                  sizes: "(min-width: 1024px) 50vw, 100vw",
+                })}
                 width={2432}
                 height={1442}
                 className="rounded-xl shadow-xl max-h-[400px] object-cover"

@@ -6,6 +6,8 @@ const pocketBaseUrl =
   process.env.NEXT_PUBLIC_ENVIRONMENT === "dev"
     ? `${process.env.NEXT_PUBLIC_POCKETBASE_URL}:${process.env.NEXT_PUBLIC_PB_LOCAL_PORT}`
     : process.env.NEXT_PUBLIC_POCKETBASE_URL ?? "";
+// The same address split into its parts (protocol, hostname, port)
+const pocketBase = pocketBaseUrl ? new URL(pocketBaseUrl) : null;
 
 // Content-Security-Policy: tells the browser where the page may load things
 // from. Anything not on the list is blocked, e.g. a script from another site.
@@ -48,6 +50,24 @@ const securityHeaders = [
 const nextConfig = {
   // Don't send "x-powered-by: Next.js": no need to tell anyone what we use
   poweredByHeader: false,
+
+  images: {
+    // The image optimizer only fetches images from addresses on this list.
+    // No "search" here, so URLs with ?thumb=... are allowed too.
+    remotePatterns: pocketBase
+      ? [
+          {
+            protocol: pocketBase.protocol.replace(":", ""),
+            hostname: pocketBase.hostname,
+            port: pocketBase.port,
+            pathname: "/api/files/**",
+          },
+        ]
+      : [],
+    // Keep optimized copies for 31 days. PocketBase gives every upload a
+    // new file name, so a file at one address never changes.
+    minimumCacheTTL: 2678400,
+  },
 
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
