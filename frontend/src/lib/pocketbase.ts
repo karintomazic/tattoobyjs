@@ -17,16 +17,17 @@ export function getPocketBaseUrl(): string {
 
 export const pb = new PocketBase(getPocketBaseUrl());
 
-/** All records of one collection. Throws if the request fails. */
+/**
+ * All records of one collection. getFullList keeps asking for the next
+ * page until it has everything, so no records are left out.
+ * Throws if the request fails.
+ */
 export async function fetchCollection<Name extends CollectionName>(
   collectionName: Name,
-  page = 1,
-  perPage = 50,
 ): Promise<Collections[Name][]> {
-  const records = await pb
+  return pb
     .collection(collectionName)
-    .getList<Collections[Name]>(page, perPage, { requestKey: null });
-  return records.items;
+    .getFullList<Collections[Name]>({ requestKey: null });
 }
 
 /**

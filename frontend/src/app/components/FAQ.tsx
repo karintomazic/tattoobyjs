@@ -58,13 +58,17 @@ export default function FAQ() {
                 <dd
                   id={`faq-answer-${faq.id}`}
                   inert={activeIndex !== index}
-                  className={`mt-2 pr-12 overflow-hidden transition-all duration-300 ${
+                  // The grid row grows from 0fr (no height) to 1fr (the
+                  // answer's full height), so long answers are never cut off
+                  className={`mt-2 pr-12 grid transition-all duration-300 ${
                     activeIndex === index
-                      ? "max-h-96 opacity-100"
-                      : "max-h-0 opacity-0"
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
-                  <p className="text-base/7 text-gray-600">{faq.answer}</p>
+                  <div className="overflow-hidden">
+                    <p className="text-base/7 text-gray-600">{faq.answer}</p>
+                  </div>
                 </dd>
               </div>
             ))}
