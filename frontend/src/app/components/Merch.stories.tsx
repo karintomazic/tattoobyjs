@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { http, HttpResponse } from "msw";
 import { expect } from "storybook/test";
-import {
-  emptyHandlers,
-  mockCollections,
-  pocketbaseHandlers,
-} from "@/mocks/pocketbase";
+import { mockCollections } from "@/mocks/pocketbase";
 import Merch from "./Merch";
 
 const meta = {
   title: "Sections/Merch",
   component: Merch,
+  // The fake records from src/mocks/pocketbase.ts, passed in as props
+  args: {
+    items: mockCollections.merch_content,
+    images: mockCollections.merch_images,
+  },
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
@@ -31,31 +31,13 @@ export const Default: Story = {
 // An image record without an uploaded file (like the broken ones in the
 // live database) must be skipped, not shown as a broken image.
 export const SkipsRecordsWithoutImage: Story = {
-  parameters: {
-    msw: {
-      handlers: {
-        pocketbase: [
-          http.get("*/api/collections/merch_images/records", () =>
-            HttpResponse.json({
-              page: 1,
-              perPage: 50,
-              totalItems: 2,
-              totalPages: 1,
-              items: [
-                mockCollections.merch_images[0],
-                { ...mockCollections.merch_images[1], img: "" },
-              ],
-            }),
-          ),
-          // Everything else uses the normal fake data
-          ...pocketbaseHandlers,
-        ],
-      },
-    },
+  args: {
+    images: [
+      mockCollections.merch_images[0],
+      { ...mockCollections.merch_images[1], img: "" },
+    ],
   },
   play: async ({ canvas }) => {
-    // Wait for the images themselves: they come from a different
-    // collection than the heading and can arrive later
     const images = await canvas.findAllByRole("img", {
       name: /^Merch, slika/,
     });
@@ -87,8 +69,7 @@ export const PauseAndPlay: Story = {
   },
 };
 
+// Nothing entered in PocketBase yet
 export const Empty: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: emptyHandlers } },
-  },
+  args: { items: [], images: [] },
 };

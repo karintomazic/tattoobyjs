@@ -1,4 +1,6 @@
-import DOMPurify from "dompurify";
+// isomorphic-dompurify works on the server too (where pages are built),
+// not only in the browser
+import DOMPurify from "isomorphic-dompurify";
 
 export const svgIcon = `
   <svg
@@ -25,11 +27,6 @@ export const svgIcon = `
  */
 export function preprocessRichText(content: string | undefined): string {
   if (!content) return "";
-
-  // DOMPurify needs a browser. Without one it would return the HTML
-  // unchecked, so return nothing instead. Content is only loaded in the
-  // browser (usePocketBase), so this never hides real content.
-  if (!DOMPurify.isSupported) return "";
 
   const safeContent = DOMPurify.sanitize(content);
 

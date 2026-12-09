@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
-import { emptyHandlers } from "@/mocks/pocketbase";
+import { mockCollections } from "@/mocks/pocketbase";
 import AboutMe from "./AboutMe";
 
 const meta = {
   title: "Sections/AboutMe",
   component: AboutMe,
+  // The fake records from src/mocks/pocketbase.ts, passed in as props
+  args: { items: mockCollections.about },
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
@@ -23,8 +25,7 @@ export const Default: Story = {
   },
 };
 
+// Nothing entered in PocketBase yet
 export const Empty: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: emptyHandlers } },
-  },
+  args: { items: [] },
 };

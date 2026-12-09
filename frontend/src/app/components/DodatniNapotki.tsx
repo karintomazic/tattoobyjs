@@ -1,13 +1,14 @@
-"use client";
-import usePocketBase from "@/hooks/usePocketBase";
 import { fileUrl } from "@/lib/pocketbase";
 import { preprocessRichText } from "@/lib/richTextUtils";
+import type { DodatniNapotkiRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
 import MainHeading from "../blocks/MainHeading";
 
-export default function DodatniNapotki() {
-  const items = usePocketBase("dodatni_napotki");
+interface DodatniNapotkiProps {
+  items: DodatniNapotkiRecord[];
+}
 
+export default function DodatniNapotki({ items }: DodatniNapotkiProps) {
   return (
     <div
       className="relative isolate overflow-hidden lg:overflow-visible lg:px-0"
@@ -30,6 +31,7 @@ export default function DodatniNapotki() {
               </div>
               <div className="mt-12 mb-6 lg:mt-0 lg:sticky lg:top-[80px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:overflow-hidden h-auto lg:h-full">
                 <img
+                  loading="lazy"
                   className="w-full max-h-[80vh] lg:max-h-none max-w-none rounded-xl bg-gray-900 shadow-lg ring-1 ring-gray-400/10 h-full object-cover"
                   src={fileUrl(item, item.img)}
                   alt=""

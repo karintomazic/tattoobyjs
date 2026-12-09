@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { LoadErrorProvider } from "@/context/LoadErrorContext";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "Tattoo studio by JS",
+  // Subpages set only their own name, e.g. "Portfolio", and this
+  // template turns it into "Portfolio | Tattoo studio by JS"
+  title: {
+    default: "Tattoo studio by JS",
+    template: "%s | Tattoo studio by JS",
+  },
   icons: {
     icon: "/logo.svg",
     shortcut: "/logo.svg",
@@ -27,11 +20,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="sl">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased pt-[160px] scroll-smooth`}
-      >
-        <LoadErrorProvider>{children}</LoadErrorProvider>
-      </body>
+      <body className="antialiased pt-[160px] scroll-smooth">{children}</body>
     </html>
   );
 }

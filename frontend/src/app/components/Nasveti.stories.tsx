@@ -1,16 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
-import { http, HttpResponse } from "msw";
-import {
-  emptyHandlers,
-  mockCollections,
-  pocketbaseHandlers,
-} from "@/mocks/pocketbase";
+import { mockCollections } from "@/mocks/pocketbase";
 import Nasveti from "./Nasveti";
 
 const meta = {
   title: "Sections/Nasveti",
   component: Nasveti,
+  // The fake records from src/mocks/pocketbase.ts, passed in as props
+  args: { items: mockCollections.nasveti },
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
@@ -28,10 +25,9 @@ export const Default: Story = {
   },
 };
 
+// Nothing entered in PocketBase yet
 export const Empty: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: emptyHandlers } },
-  },
+  args: { items: [] },
 };
 
 // Rich text as an attacker would write it if they got into the PocketBase
@@ -46,25 +42,8 @@ const maliciousContent = `
 
 /** Checks that dangerous HTML from PocketBase is removed before it's shown. */
 export const MaliciousContent: Story = {
-  parameters: {
-    msw: {
-      handlers: {
-        pocketbase: [
-          http.get("*/api/collections/nasveti/records", () =>
-            HttpResponse.json({
-              page: 1,
-              perPage: 500,
-              totalItems: 1,
-              totalPages: 1,
-              items: [
-                { ...mockCollections.nasveti[0], content: maliciousContent },
-              ],
-            }),
-          ),
-          ...pocketbaseHandlers,
-        ],
-      },
-    },
+  args: {
+    items: [{ ...mockCollections.nasveti[0], content: maliciousContent }],
   },
   play: async ({ canvas, canvasElement }) => {
     // The safe text and the list (with its check icon) still show

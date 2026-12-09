@@ -1,18 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect } from "storybook/test";
 import { withPageLayout } from "../../.storybook/decorators";
-import { errorHandlers } from "@/mocks/pocketbase";
-import Home from "./page";
+import { mockCollections } from "@/mocks/pocketbase";
+import HomeView from "./HomeView";
 
 // The whole homepage, with fake data in every section
 const meta = {
   title: "Pages/Home",
-  component: Home,
+  component: HomeView,
+  args: {
+    hero: mockCollections.hero,
+    about: mockCollections.about,
+    nasveti: mockCollections.nasveti,
+    napotki: mockCollections.dodatni_napotki,
+    boni: mockCollections.darilni_boni,
+    faqs: mockCollections.FAQ,
+    merch: mockCollections.merch_content,
+    merchImages: mockCollections.merch_images,
+  },
   decorators: [withPageLayout],
   parameters: {
     layout: "fullscreen",
   },
-} satisfies Meta<typeof Home>;
+} satisfies Meta<typeof HomeView>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -22,19 +31,5 @@ export const Default: Story = {};
 export const Mobile: Story = {
   globals: {
     viewport: { value: "mobile1" },
-  },
-};
-
-// PocketBase answers every request with a 500 error: the page shows one
-// error message (not one per section)
-export const ServerError: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: errorHandlers } },
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      await canvas.findByText(/Vsebine trenutno ni bilo mogoče naložiti/),
-    ).toBeInTheDocument();
-    await expect(canvas.getAllByRole("alert")).toHaveLength(1);
   },
 };

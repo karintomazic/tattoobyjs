@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
-import { emptyHandlers } from "@/mocks/pocketbase";
+import { mockCollections } from "@/mocks/pocketbase";
 import FAQ from "./FAQ";
 
 const meta = {
   title: "Sections/FAQ",
   component: FAQ,
+  // The fake records from src/mocks/pocketbase.ts, passed in as props
+  args: { faqs: mockCollections.FAQ },
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
@@ -15,13 +17,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Uses the default fake data from src/mocks/pocketbase.ts
 export const Default: Story = {};
 
 // Interaction test: a question opens on click and closes on a second click
 export const OpenAndClose: Story = {
   play: async ({ canvas, userEvent }) => {
-    // findBy… waits until the data has loaded
     const question = await canvas.findByRole("button", {
       name: "Primer vprašanja številka 1?",
     });
@@ -54,8 +54,7 @@ export const OpeningAnotherClosesFirst: Story = {
 };
 
 // No questions entered in PocketBase: only the heading shows
+// Nothing entered in PocketBase yet
 export const Empty: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: emptyHandlers } },
-  },
+  args: { faqs: [] },
 };

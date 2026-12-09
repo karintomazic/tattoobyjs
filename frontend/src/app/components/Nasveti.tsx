@@ -1,12 +1,14 @@
-"use client";
-import usePocketBase from "@/hooks/usePocketBase";
 import { fileUrl } from "@/lib/pocketbase";
 import { preprocessRichText } from "@/lib/richTextUtils";
+import type { NasvetiRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
 import MainHeading from "../blocks/MainHeading";
 
-export default function Nasveti() {
-  const items = usePocketBase("nasveti");
+interface NasvetiProps {
+  items: NasvetiRecord[];
+}
+
+export default function Nasveti({ items }: NasvetiProps) {
   return (
     <div id="nasveti">
       <GeneralContainer>
@@ -18,6 +20,7 @@ export default function Nasveti() {
             <div className="lg:pr-4 order-2 lg:order-1  lg:sticky top-4">
               <div className="relative overflow-hidden rounded-3xl bg-gray-900 px-6 p-64 pb-[16rem] lg:pb-[35rem] shadow-lg ">
                 <img
+                  loading="lazy"
                   className="absolute inset-0 size-full object-cover brightness-125 saturate-0"
                   src={fileUrl(item, item.img)}
                   alt=""

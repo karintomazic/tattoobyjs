@@ -1,13 +1,17 @@
 "use client";
 import { useState } from "react";
-import usePocketBase from "@/hooks/usePocketBase";
+import type { FaqRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
 import MainHeading from "../blocks/MainHeading";
 
-export default function FAQ() {
+interface FAQProps {
+  faqs: FaqRecord[];
+}
+
+// A client component: it remembers which question is open
+export default function FAQ({ faqs }: FAQProps) {
   // Index of the open question, or null when all are closed
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const faqs = usePocketBase("FAQ");
 
   const toggleFAQ = (index: number) => {
     setActiveIndex(activeIndex === index ? null : index);

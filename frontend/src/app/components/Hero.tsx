@@ -1,15 +1,13 @@
-"use client";
-import usePocketBase from "@/hooks/usePocketBase";
+import Link from "next/link";
 import { fileUrl } from "@/lib/pocketbase";
+import { merriweather } from "@/lib/fonts";
+import type { HeroRecord } from "@/types/pocketbase";
 
-import { Merriweather } from "next/font/google";
-const merriweather = Merriweather({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
+interface HeroProps {
+  items: HeroRecord[];
+}
 
-export default function Hero() {
-  const items = usePocketBase("hero");
+export default function Hero({ items }: HeroProps) {
   return (
     <div className="mx-0 sm:mx-8 my-0 pb-10 relative isolate overflow-hidden h-[85vh]">
       {items.map((item) => (
@@ -21,6 +19,8 @@ export default function Hero() {
           <img
             src={fileUrl(item, item.hero_image, "2048x0")}
             alt=""
+            // The first thing visitors see: load it before anything else
+            fetchPriority="high"
             className="absolute inset-0 -z-20 size-full object-cover sm:rounded-3xl"
           />
           {/* Gray overlay */}
@@ -45,15 +45,15 @@ export default function Hero() {
                   <span className="block">{item.heading2}</span>
                 </h1>
                 <div className="my-10 flex items-center justify-center gap-x-6">
-                  <a
+                  <Link
                     href="/portfolio"
                     className="rounded-md py-3 px-8 bg-brand text-md font-semibold text-white shadow-sm hover:bg-brand focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     Portfolio
-                  </a>
-                  <a href="/nega" className="text-md font-semibold text-white">
+                  </Link>
+                  <Link href="/nega" className="text-md font-semibold text-white">
                     Nega tattoja <span aria-hidden="true">→</span>
-                  </a>
+                  </Link>
                 </div>
                 <div className="flex justify-center text-white font-light tracking-wide space-x-4">
                   <div className="relative text-xs sm:text-base pr-4 after:absolute after:right-0 after:top-0 after:h-full after:w-[1px] after:bg-white">

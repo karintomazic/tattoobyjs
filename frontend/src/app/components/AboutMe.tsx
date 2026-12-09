@@ -1,13 +1,14 @@
-"use client";
-import usePocketBase from "@/hooks/usePocketBase";
 import { fileUrl } from "@/lib/pocketbase";
 import { preprocessRichText } from "@/lib/richTextUtils";
+import type { AboutRecord } from "@/types/pocketbase";
 import GeneralContainer from "../blocks/GeneralContainer";
 import MainHeading from "../blocks/MainHeading";
 
-export default function AboutMe() {
-  const items = usePocketBase("about");
+interface AboutMeProps {
+  items: AboutRecord[];
+}
 
+export default function AboutMe({ items }: AboutMeProps) {
   return (
     <div id="o-meni">
       <GeneralContainer>
@@ -42,6 +43,7 @@ export default function AboutMe() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mx-0 lg:gap-4 xl:gap-8">
                   <div className="aspect-square lg:aspect-[7/9] overflow-hidden rounded-xl shadow-xl outline -outline-offset-1 outline-black/10">
                     <img
+                      loading="lazy"
                       alt=""
                       src={fileUrl(item, item.img3)}
                       className="block size-full object-cover"
@@ -49,6 +51,7 @@ export default function AboutMe() {
                   </div>
                   <div className="aspect-square lg:aspect-[7/9] overflow-hidden rounded-xl shadow-xl outline -outline-offset-1 outline-black/10 lg:-mt-40">
                     <img
+                      loading="lazy"
                       alt=""
                       src={fileUrl(item, item.img2)}
                       className="block size-full object-cover"
