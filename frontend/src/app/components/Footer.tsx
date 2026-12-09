@@ -63,7 +63,8 @@ export default function Footer() {
           </a>
         </div>
         <p className="mt-8 text-center text-sm/6 text-gray-600 md:order-1 md:mt-0">
-          &copy; 2025 Tattoo studio by JS, Jernej Sirc s.p. - vse pravice
+          {/* The current year, so it never needs updating by hand */}
+          &copy; {new Date().getFullYear()} Tattoo studio by JS, Jernej Sirc s.p. - vse pravice
           pridržane
         </p>
       </div>

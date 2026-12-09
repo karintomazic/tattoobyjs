@@ -47,7 +47,7 @@ export default function Hero({ items }: HeroProps) {
                 <div className="my-10 flex items-center justify-center gap-x-6">
                   <Link
                     href="/portfolio"
-                    className="rounded-md py-3 px-8 bg-brand text-md font-semibold text-white shadow-sm hover:bg-brand focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="rounded-md py-3 px-8 bg-brand text-md font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     Portfolio
                   </Link>

@@ -78,9 +78,9 @@ export default function Kontakt() {
                   <dd>
                     <p className="mb-2">
                       <span className="font-bold">Imate vprašanje?</span> Ali se
-                      želite naročiti na termin
+                      želite naročiti na termin?
                     </p>
-                    <p className="font-bold">Pisite nam na:</p>
+                    <p className="font-bold">Pišite nam na:</p>
                     <span className="email text-brand font-semibold no-underline border-b pb-1 leading-8">
                       tattoostudiobyjs@gmail.com
                     </span>

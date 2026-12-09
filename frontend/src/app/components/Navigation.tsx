@@ -6,7 +6,7 @@ import Link from "next/link";
 const navLinks = [
   { href: "/#o-meni", label: "O meni" },
   { href: "/#nasveti", label: "Nasveti" },
-  { href: "/#dodatni-napoki", label: "Dodatni napotki" },
+  { href: "/#dodatni-napotki", label: "Dodatni napotki" },
   { href: "/#darilni-boni", label: "Darilni boni" },
   { href: "/#pogosta-vprasanja", label: "Pogosta vprašanja" },
   { href: "/#merch", label: "Merch" },

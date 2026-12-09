@@ -12,7 +12,7 @@ export default function DodatniNapotki({ items }: DodatniNapotkiProps) {
   return (
     <div
       className="relative isolate overflow-hidden lg:overflow-visible lg:px-0"
-      id="dodatni-napoki"
+      id="dodatni-napotki"
     >
       <GeneralContainer>
         {items.map((item) => (
